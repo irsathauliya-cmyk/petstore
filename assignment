@@ -1,0 +1,64 @@
+1,,,
+import { test, expect } from '@playwright/test';
+
+test.describe('Alert Handling Testcases', () => {
+
+    test('Handle Simple, Confirm and Prompt Alerts', async ({ page, context }) => {
+
+        // Start tracing
+        await context.tracing.start({
+            screenshots: true,
+            snapshots: true,
+            sources: true
+        });
+
+        try {
+            // Navigate to website
+            await page.goto('https://www.tutorialspoint.com/selenium/practice/alerts.php');
+
+            console.log('Website opened successfully');
+
+            // 1. Handle Simple Alert
+            page.once('dialog', async dialog => {
+                console.log('Simple Alert:', dialog.message());
+                await dialog.accept();
+            });
+
+            await page.getByRole('button', { name: 'Alert' }).click();
+
+            // 2. Handle Confirm Alert
+            page.once('dialog', async dialog => {
+                console.log('Confirm Alert:', dialog.message());
+                await dialog.accept();
+            });
+
+            await page.getByRole('button', { name: 'Confirm' }).click();
+
+            // 3. Handle Prompt Alert
+            page.once('dialog', async dialog => {
+                console.log('Prompt Alert:', dialog.message());
+                await dialog.accept('Irsath');
+            });
+
+            await page.getByRole('button', { name: 'Prompt' }).click();
+
+            console.log('All three alerts handled successfully');
+
+        } finally {
+            // Save trace file
+            await context.tracing.stop({
+                path: 'trace.zip'
+            });
+        }
+
+    });
+
+});
+
+
+2,,
+npx playwright test Tests/alerts.spec.js
+
+
+3,,,,
+npx playwright show-trace trace.zip
