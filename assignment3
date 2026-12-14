@@ -1,0 +1,42 @@
+
+import { test, expect } from '@playwright/test';
+
+test.describe('HomePage Testcases', () => {
+
+    // Before all test cases
+    test.beforeAll(async () => {
+        console.log('Starting HomePage Testcases');
+    });
+
+    // Before each test case
+    test.beforeEach(async ({ page }) => {
+        await page.goto('https://www.google.com');
+        console.log('HomePage opened');
+    });
+
+    test('Verify HomePage title', async ({ page }) => {
+        await expect(page).toHaveTitle(/Google/);
+        console.log('Title verified');
+    });
+
+    test('Verify HomePage URL', async ({ page }) => {
+        await expect(page).toHaveURL('https://www.google.com/');
+        console.log('URL verified');
+    });
+
+    test('Verify Search Box', async ({ page }) => {
+        await expect(page.locator('textarea[name="q"]')).toBeVisible();
+        console.log('Search box verified');
+    });
+
+    // After each test case
+    test.afterEach(async () => {
+        console.log('Test case completed');
+    });
+
+    // After all test cases
+    test.afterAll(async () => {
+        console.log('All HomePage Testcases completed');
+    });
+
+});
